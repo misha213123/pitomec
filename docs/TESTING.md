@@ -19,12 +19,14 @@ uv run pytest
 - Web typecheck — PASS.
 - Backend Ruff — PASS.
 - Backend pytest — PASS, 4 tests; есть upstream Starlette/httpx deprecation warning.
-- Web unit tests — PASS, 1 test.
+- Web unit tests — PASS, 4 tests в 2 файлах (demo integrity + Supabase config validation).
 - Web production build — PASS; PWA generated 6 precache entries.
 - `npm audit --omit=dev` — PASS, 0 runtime vulnerabilities.
 - Полный npm audit — 4 moderate dev-only advisory в `vite-plugin-pwa`/Workbox build chain. `audit fix --force` требует несовместимый downgrade и не применялся.
 
 Backend tests покрывают health, валидную подпись Telegram, подмену payload и истёкший `auth_date`. Durable replay, linking и session ещё не существуют и не считаются покрытыми.
+
+Auth integration не запускалась без test Supabase. Обязательные сценарии после разблокировки: signup с/без email confirmation, trigger profile/role, login, reload session, local sign-out, reset link, update password, запрет чтения чужих приватных данных и отсутствие service role в browser bundle.
 
 ## Следующая обязательная проверка БД
 

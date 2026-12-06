@@ -4,7 +4,7 @@
 - Репозиторий: https://github.com/misha213123/pitomec
 - Основная ветка: `main` (remote был пуст, веток/коммитов не было)
 - Текущая рабочая ветка: `codex/foundation`
-- Последний проверенный checkpoint/commit: `a46423c feat: establish SHMOT foundation`; текущий docs checkpoint определяется через `git log -1 --oneline`
+- Последний проверенный checkpoint/commit: `8f862fc docs: record foundation checkpoint`; текущий Auth checkpoint определяется через `git log -1 --oneline`
 - Remote/PR: `origin/codex/foundation` создан и push проверен; PR не создавался
 - Текущий этап: этап 0 DONE, этап 1 foundation IN PROGRESS
 - Точная цель продукта: Беларусь, Web + TG Mini App + PWA, общая БД, premium fashion motion, mobile seller, автоматическая модерация, админка, визуальный поиск.
@@ -14,6 +14,8 @@
 - `apps/web`: запускаемый React/Vite-клиент, mobile/desktop shell, ключевые маршруты, PWA manifest/SW.
 - `apps/web/src/features/feed`: локальная синтетическая demo-лента, swipe/keyboard/wheel, like только в памяти, detail/shared transition, reduced-motion.
 - `apps/web/src/lib/telegram.ts`: безопасный UI adapter `ready/expand/BackButton`; browser работает без Telegram.
+- `apps/web/src/features/auth`: conditional email registration/login/reset/update, session restore, local sign-out and honest unconfigured states.
+- `supabase/migrations/20261206223500_auth_profile_bootstrap.sql`: atomic profile + default user role bootstrap; email не копируется в публичный профиль.
 - `services/api`: FastAPI health/readiness и Telegram HMAC/auth_date validator. Validate endpoint сессий не выдаёт.
 - `supabase/migrations/20261206190000_initial_foundation.sql`: начальная schema/RLS/storage; файл ещё не применялся к реальной БД.
 - Документация и исходное ТЗ сохранены в репозитории.
@@ -21,6 +23,7 @@
 ## Что сейчас не работает / не проверено
 
 - Нет подключённого Supabase/Auth/Storage, реальных пользователей, listings или постоянных likes.
+- Auth code/build готовы, но signup/login/profile trigger не проверены на test Supabase.
 - Telegram: нет durable replay store, сессии, linking, BotFather/webhook и реальной device-проверки.
 - Нет upload wizard, worker, moderation provider, admin, visual search, recommendations, notifications, SSR/OG.
 - SQL migration NOT VERIFIED на Supabase; storage policies и role isolation требуют integration tests.
@@ -32,20 +35,21 @@
 
 - Создан монорепозиторий и lock-файлы.
 - Добавлены Web/API/SQL foundation, тесты, CI и обязательные документы.
+- Последним добавлены Supabase Auth client/UI, profile states, config tests и отдельный profile bootstrap migration.
 - Исходный `SHMOT_CODEX_FULL_PROMPT.txt` скопирован как `PROJECT_SPEC.md`; SHA-256 обоих: `9CF38951FBE875DD8E9DFF0C74CB58401718F707290CF9044BB7DA2210BA207A`.
 
 ## Одна следующая задача
 
-- ID: **FND-004**.
-- Цель: применить migration к локальному/test Supabase и доказать RLS/Storage isolation.
-- Сначала прочитать: `AGENTS.md`, `DATABASE.md`, `docs/SECURITY.md`, migration, этот файл.
-- Вероятно менять: migration (только новой корректирующей migration, если checkpoint уже запушен), `docs/TESTING.md`, `PROJECT_STATUS.md`, `TODO.md`, `HANDOFF.md`.
-- Команды: установить/проверить Supabase CLI и Docker; запустить локальный stack; применить migrations; выполнить role-based SQL/integration tests.
-- Не менять: не подключать production project, не делать reset production, не ослаблять RLS ради прохождения тестов.
+- ID: **AUTH-002** (пока FND-004 заблокирован Docker).
+- Цель: durable Telegram replay store и атомарное account resolution без выдачи production session.
+- Критерии: новая forward migration с одноразовым fingerprint/query ID и TTL; backend repository/service с идемпотентной транзакцией; unit tests valid/duplicate/expired/conflict; validate endpoint по-прежнему не выдаёт сессию до DB integration.
+- Сначала прочитать: `AGENTS.md`, `ARCHITECTURE.md`, `docs/SECURITY.md`, обе migrations, `security/telegram.py`.
+- Вероятно менять: новая migration, `services/api/src/shmot_api` auth/repository modules и tests, связанные документы.
+- Не менять: не использовать memory cache как production replay protection, не создавать произвольный Supabase JWT, не связывать аккаунты по email/username.
 
 ## Инфраструктура и блокеры
 
-- Supabase: not configured / migration not verified.
+- Supabase: not configured / обе migrations not verified; Docker Desktop открыт, daemon недоступен.
 - Render/Vercel: not configured; платные ресурсы не активированы.
 - Telegram: bot/token/domain not configured; token нужен только как secret владельца позднее.
 - Moderation/AI: provider not selected; production публикация пользовательских фото должна оставаться закрытой.
@@ -59,6 +63,7 @@
 - `uv run ruff check .` — 2026-12-06, exit 0.
 - `uv run pytest` — 2026-12-06, exit 0, 4 passed; 1 upstream deprecation warning.
 - `npm test` — 2026-12-06, exit 0, 1 passed.
+- После Auth: `npm test` — 2026-12-06, exit 0, 4 passed в 2 файлах.
 - `npm run build` — 2026-12-06, exit 0, PWA build generated.
 - `npm audit --omit=dev` — 2026-12-06, exit 0, 0 vulnerabilities.
 - Desktop browser smoke — 2026-12-06, интерфейс загрузился; исправлена обрезка при низком viewport. Mobile/TG real device не проверялись.

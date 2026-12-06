@@ -10,7 +10,7 @@
 
 ## P0 — идентичность
 
-- [ ] **AUTH-001** Подключить Supabase email Auth UI и общий profile bootstrap.
+- [ ] **AUTH-001** Supabase email Auth UI и общий profile bootstrap — CODE COMPLETE / INTEGRATION BLOCKED. Критерий для DONE: применить обе migrations в test Supabase и пройти signup/confirm/login/reset/profile RLS сценарий.
 - [ ] **AUTH-002** Durable Telegram replay store + account resolution transaction. Нельзя выдавать сессию до выполнения.
 - [ ] **AUTH-003** Безопасная backend session и подтверждённое связывание Web↔Telegram; тест конфликтов.
 - [ ] **AUTH-004** Role matrix, bootstrap owner CLI и MFA plan.

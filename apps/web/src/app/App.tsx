@@ -1,5 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
+import { AuthPage } from '../features/auth/AuthPage'
+import { ProfilePage } from '../features/auth/ProfilePage'
 import { FeedPage } from '../features/feed/FeedPage'
 import { ItemPage } from '../features/feed/ItemPage'
 import { PlaceholderPage } from '../pages/PlaceholderPage'
@@ -7,6 +9,7 @@ import { PlaceholderPage } from '../pages/PlaceholderPage'
 export function App() {
   return (
     <Routes>
+      <Route path="auth" element={<AuthPage />} />
       <Route element={<AppShell />}>
         <Route index element={<FeedPage />} />
         <Route path="item/:itemId" element={<ItemPage />} />
@@ -40,16 +43,7 @@ export function App() {
             />
           }
         />
-        <Route
-          path="profile"
-          element={
-            <PlaceholderPage
-              eyebrow="Профиль"
-              title="Ваш стиль, магазин и настройки"
-              description="Единый аккаунт для Web и Telegram строится вокруг внутреннего UUID и подтверждённых внешних идентичностей."
-            />
-          }
-        />
+        <Route path="profile" element={<ProfilePage />} />
         <Route path="shop/:username" element={<PlaceholderPage eyebrow="Магазин" title="Страница ресейлера" description="Публичный маршрут готов к подключению данных и серверных Open Graph-метаданных." />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

@@ -24,7 +24,7 @@ PWA не кеширует `/api/*` и `/admin/*`; приватный runtime cac
 
 ## Идентичность и сессии
 
-Внутренний субъект — UUID `profiles.id`, связанный с `auth.users.id`. Email/password обслуживает Supabase Auth. Telegram ID хранится как строковый `provider_subject` с уникальностью `(provider, provider_subject)`.
+Внутренний субъект — UUID `profiles.id`, связанный с `auth.users.id`. Email/password обслуживает Supabase Auth. После создания `auth.users` защищённый trigger создаёт минимальный профиль и роль `user`; email не копируется в публичную таблицу. Telegram ID хранится как строковый `provider_subject` с уникальностью `(provider, provider_subject)`.
 
 План Telegram-входа:
 
@@ -35,7 +35,7 @@ PWA не кеширует `/api/*` и `/admin/*`; приватный runtime cac
 5. Backend выдаёт короткую собственную сессию для backend-only data access либо использует документированный Supabase-supported механизм. Произвольные «Supabase JWT» запрещены.
 6. Связывание с существующим Web-аккаунтом требует владения обеими сессиями и одноразового токена.
 
-Сейчас реализован только шаг 2; validate endpoint не выдаёт сессию.
+Сейчас реализован только шаг 2; validate endpoint не выдаёт сессию. Web Auth UI реализован условно и не считается интеграционно проверенным до применения migrations в test Supabase.
 
 ## Публикация и модерация
 

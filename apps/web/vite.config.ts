@@ -42,4 +42,11 @@ export default defineConfig({
     host: true,
     port: 4173,
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        manualChunks: (id) => id.includes('/@supabase/') ? 'supabase' : undefined,
+      },
+    },
+  },
 })

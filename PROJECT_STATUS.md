@@ -15,10 +15,13 @@
 - DONE: React/TypeScript/Vite scaffold, маршруты, TanStack Query, Motion, PWA plugin.
 - DONE: responsive mobile/desktop demo feed, vertical swipe/keyboard/wheel, лайк в памяти только для demo, item transition, reduced-motion.
 - DONE: Telegram UI adapter (`ready`, `expand`, BackButton) с browser fallback.
+- DONE: conditional Supabase email Auth UI: вход, регистрация, reset/update password, session restore/sign-out, profile states.
+- DONE: новая migration для атомарного profile/role bootstrap без копирования email в публичный профиль.
 - DONE: FastAPI health/readiness и Telegram `initData` HMAC/age validation с тестами. Сессии не выдаются.
 - DONE: начальная SQL migration: UUID/FK/checks/indexes, listing revisions, moderation jobs, RLS, storage buckets.
 - BLOCKED: migration на реальном локальном/test Supabase. CLI 2.105.0 найден, но Docker daemon недоступен без системных прав.
-- TODO: Supabase client, email Auth, durable Telegram replay/session/linking, реальные data queries.
+- NOT VERIFIED: email Auth и profile bootstrap на реальном test Supabase; Docker daemon недоступен.
+- TODO: durable Telegram replay/session/linking и реальные product data queries.
 - TODO: worker и fail-closed moderation provider.
 
 ## Этапы 2–7 — TODO
@@ -32,6 +35,7 @@
 - `uv run ruff check .` — PASS, 2026-12-06.
 - `uv run pytest` — PASS: 4 tests, 1 upstream deprecation warning, 2026-12-06.
 - `npm test` — PASS: 1 test, 2026-12-06.
+- После Auth: `npm test` — PASS: 4 tests в 2 файлах, 2026-12-06.
 - `npm run build` — PASS: Vite production + PWA service worker, 2026-12-06.
 - `npm audit --omit=dev` — PASS: 0 runtime vulnerabilities, 2026-12-06.
 - Полный `npm audit` — 4 moderate dev-only advisory в цепочке `vite-plugin-pwa` → Workbox → `glob`; безопасного совместимого fix без breaking downgrade нет.

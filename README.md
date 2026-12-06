@@ -6,6 +6,7 @@ SHMOT. — разрабатываемая социальная fashion-плат�
 
 - React/Vite-клиент с mobile/desktop-композицией, demo-лентой, жестом смены карточки, клавиатурой, reduced-motion и shared transition к детали.
 - PWA manifest/service worker и безопасный Telegram UI-адаптер с browser fallback.
+- Email/password Auth UI, восстановление пароля и profile bootstrap migration; работают после настройки Supabase env и применения migrations.
 - FastAPI health/readiness и криптографическая проверка Telegram Mini App `initData` без выдачи сессии.
 - Начальная Supabase/PostgreSQL migration с сущностями, ограничениями, RLS и storage buckets.
 
@@ -27,7 +28,7 @@ Copy-Item apps/web/.env.example apps/web/.env
 npm run dev
 ```
 
-Открыть `http://localhost:5173`. Пустые Supabase-переменные допустимы только для текущей изолированной demo-ленты.
+Открыть `http://localhost:5173`. Пустые Supabase-переменные допустимы только для текущей изолированной demo-ленты; `/auth` и `/profile` честно покажут, что авторизация не подключена.
 
 ## Запуск API на Windows
 

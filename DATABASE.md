@@ -1,6 +1,9 @@
 # База данных SHMOT.
 
-Источник истины — версионируемые SQL-файлы в `supabase/migrations`. Первая migration: `20261206190000_initial_foundation.sql`.
+Источник истины — версионируемые SQL-файлы в `supabase/migrations`:
+
+- `20261206190000_initial_foundation.sql` — core schema/RLS/Storage.
+- `20261206223500_auth_profile_bootstrap.sql` — trigger/backfill минимального профиля и роли для `auth.users`.
 
 ## Начальная модель
 
@@ -11,6 +14,8 @@
 - Справочники: `cities`, `categories` с безопасным начальным seed.
 
 `listings.status` описывает жизненный цикл, а публичный контент указывает на конкретный неизменяемый `published_revision_id`. Новая редакция не заменяет опубликованную до отдельного решения модерации.
+
+Profile bootstrap генерирует технический username `user_<24 hex>` и берёт только ограниченное до 80 символов `display_name` из metadata. Email и другие Auth-поля не копируются в `profiles`. Пользователь позже сможет выбрать публичный username через отдельный проверяемый flow.
 
 Цена хранится целым числом `price_minor` (копейки), валюта ограничена `BYN`. Время — `timestamptz`/UTC.
 
