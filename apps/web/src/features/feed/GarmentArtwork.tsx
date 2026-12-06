@@ -41,4 +41,3 @@ export function GarmentArtwork({ listing }: { listing: DemoListing }) {
     </div>
   )
 }
-

@@ -4,9 +4,9 @@
 - Репозиторий: https://github.com/misha213123/pitomec
 - Основная ветка: `main` (remote был пуст, веток/коммитов не было)
 - Текущая рабочая ветка: `codex/foundation`
-- Последний проверенный checkpoint/commit: commit ещё не создан; после checkpoint определить через `git log -1 --oneline`
-- Remote/PR: `origin` настроен; push/PR ещё не проверены
-- Текущий этап: этап 0 завершается, этап 1 foundation IN PROGRESS
+- Последний проверенный checkpoint/commit: `a46423c feat: establish SHMOT foundation`; текущий docs checkpoint определяется через `git log -1 --oneline`
+- Remote/PR: `origin/codex/foundation` создан и push проверен; PR не создавался
+- Текущий этап: этап 0 DONE, этап 1 foundation IN PROGRESS
 - Точная цель продукта: Беларусь, Web + TG Mini App + PWA, общая БД, premium fashion motion, mobile seller, автоматическая модерация, админка, визуальный поиск.
 
 ## Что реально реализовано
@@ -66,6 +66,5 @@
 ## Данные и Git
 
 - Миграции не применялись ни в одной среде; пользовательских данных нет. Локальная попытка заблокирована неработающим Docker daemon/недостатком системных прав.
-- Remote был пуст. Все изменения пока локальные и незакоммиченные.
-- После проверки: просмотреть `git diff --check`, secrets/untracked, создать логический commit в `codex/foundation`, попытаться push и подтвердить remote SHA.
-
+- Remote изначально был пуст. Foundation сохранён в `origin/codex/foundation`; production/user data отсутствуют.
+- Перед продолжением проверить `git status --short --branch` и `git log -2 --oneline`; не работать напрямую в `main`.

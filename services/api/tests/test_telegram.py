@@ -57,4 +57,3 @@ def test_expired_init_data_is_rejected() -> None:
             now=now,
             max_age_seconds=600,
         )
-

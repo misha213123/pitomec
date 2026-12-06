@@ -9,4 +9,3 @@ describe('demo listings', () => {
     expect(demoListings.every((listing) => listing.price > 0 && listing.city.length > 0)).toBe(true)
   })
 })
-

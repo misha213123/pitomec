@@ -38,4 +38,3 @@
 - [ ] **DEPLOY-001** Test deploy Supabase + Render, budgets, logs, backup/restore drill.
 
 Выполненные пункты не удалять; следующая задача всегда дублируется в `HANDOFF.md` с точными командами.
-

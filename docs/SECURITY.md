@@ -35,4 +35,3 @@
 - MFA admin, protected bootstrap owner, audit immutability and recovery procedure.
 - Backup/restore drill, provider privacy/terms, legal review for Belarus and minors.
 - Настоящие Android/iOS Telegram tests. Непройденное блокирует публичный запуск.
-

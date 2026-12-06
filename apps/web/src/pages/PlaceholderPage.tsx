@@ -24,4 +24,3 @@ export function PlaceholderPage({ eyebrow, title, description }: PlaceholderPage
     </section>
   )
 }
-

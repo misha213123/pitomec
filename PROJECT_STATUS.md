@@ -2,12 +2,12 @@
 
 Обновлено: 2026-12-06. Статусы означают только проверенный факт.
 
-## Этап 0 — IN PROGRESS
+## Этап 0 — DONE
 
 - DONE: удалённый репозиторий проверен и оказался пустым; создана рабочая ветка `codex/foundation`.
 - DONE: исходное ТЗ сохранено без изменений в `PROJECT_SPEC.md`; SHA-256 совпал с приложенным файлом.
 - DONE: созданы обязательные документы архитектуры, БД, дизайна, безопасности, тестов и передачи.
-- TODO: первый commit/push и проверка remote после финальных проверок этого checkpoint.
+- DONE: foundation commit `a46423c` создан; ветка `codex/foundation` отправлена в `origin` и tracking проверен.
 - BLOCKED: визуальный референс не приложен; нужна будущая сверка с владельцем.
 
 ## Этап 1 — IN PROGRESS
@@ -36,4 +36,3 @@
 - `npm audit --omit=dev` — PASS: 0 runtime vulnerabilities, 2026-12-06.
 - Полный `npm audit` — 4 moderate dev-only advisory в цепочке `vite-plugin-pwa` → Workbox → `glob`; безопасного совместимого fix без breaking downgrade нет.
 - Desktop UI smoke — PASS после исправления layout для низкого viewport; mobile/Telegram real device NOT VERIFIED.
-

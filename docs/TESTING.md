@@ -52,4 +52,3 @@ Backend tests покрывают health, валидную подпись Telegra
 ## Обязательный реальный Telegram checklist перед бетой
 
 Android и iOS отдельно: ready/expand, safe areas, BackButton, keyboard, выбор нескольких фото/камера, HEIC fallback, auth/replay, закрытие/возврат к draft, deep link item/shop, share fallback, haptics, медленная сеть. До такого прогона статус всегда `NOT VERIFIED`.
-

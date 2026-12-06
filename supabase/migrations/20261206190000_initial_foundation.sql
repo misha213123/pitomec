@@ -346,4 +346,3 @@ create policy quarantine_owner_delete on storage.objects for delete to authentic
   using (bucket_id = 'quarantine' and (storage.foldername(name))[1] = (select auth.uid())::text);
 
 commit;
-

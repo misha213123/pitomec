@@ -49,4 +49,3 @@ export function subscribeTelegramBackButton(visible: boolean, callback: () => vo
 
   return () => backButton.offClick(callback)
 }
-

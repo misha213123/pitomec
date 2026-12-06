@@ -49,4 +49,3 @@ export const demoListings: DemoListing[] = [
     garment: 'shirt',
   },
 ]
-

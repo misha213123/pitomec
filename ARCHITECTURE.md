@@ -59,4 +59,3 @@ PWA не кеширует `/api/*` и `/admin/*`; приватный runtime cac
 - Конкретная очередь/worker topology на выбранном тарифе Render.
 - ModerationProvider и VisualSearchProvider после проверки цены, приватности, лицензии и доступности в РБ.
 - Production session strategy Web+Telegram после проверки актуальных возможностей Supabase.
-

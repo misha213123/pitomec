@@ -71,4 +71,3 @@ def validate_telegram_init_data(
         username=user.get("username"),
         first_name=user.get("first_name"),
     )
-

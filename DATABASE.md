@@ -41,4 +41,3 @@ RLS — дополнительная граница. Backend с service role в�
 4. Только после этого применить в production через контролируемый deploy.
 
 Никогда не использовать `supabase db reset` для production. Backup/restore ещё не настроены и отмечены BLOCKED до выбора тарифа Supabase.
-

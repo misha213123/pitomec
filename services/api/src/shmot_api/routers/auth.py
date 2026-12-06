@@ -40,4 +40,3 @@ def validate_telegram(payload: TelegramValidationRequest) -> TelegramValidationR
     # This route validates transport authenticity only. It intentionally does not issue a
     # session until durable replay protection and account linking are connected to PostgreSQL.
     return TelegramValidationResponse(valid=True, telegram_user_id=user.telegram_user_id)
-

@@ -18,4 +18,3 @@ def health() -> dict[str, str]:
 def ready() -> dict[str, str]:
     # Database and queue probes are added when those clients are wired.
     return {"status": "accepting-requests", "dependencies": "not-configured"}
-

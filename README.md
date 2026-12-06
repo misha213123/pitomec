@@ -59,4 +59,3 @@ uv run pytest
 - Архитектура и БД: `ARCHITECTURE.md`, `DATABASE.md`
 - Деплой: `DEPLOYMENT.md`
 - Безопасность и тесты: `docs/SECURITY.md`, `docs/TESTING.md`
-

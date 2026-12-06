@@ -156,4 +156,3 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-

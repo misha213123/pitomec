@@ -40,4 +40,3 @@
 ## Accessibility
 
 Минимум: keyboard navigation, видимый focus, подписи icon buttons, контраст, 360 px без горизонтального overflow, reduced motion. До беты обязательны Lighthouse/axe, screen reader smoke test и проверка увеличенного текста.
-

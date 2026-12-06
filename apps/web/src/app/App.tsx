@@ -56,4 +56,3 @@ export function App() {
     </Routes>
   )
 }
-
