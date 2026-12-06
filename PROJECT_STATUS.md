@@ -18,10 +18,12 @@
 - DONE: conditional Supabase email Auth UI: вход, регистрация, reset/update password, session restore/sign-out, profile states.
 - DONE: новая migration для атомарного profile/role bootstrap без копирования email в публичный профиль.
 - DONE: FastAPI health/readiness и Telegram `initData` HMAC/age validation с тестами. Сессии не выдаются.
+- DONE: code-level Telegram replay protection: order-independent fingerprint, PostgreSQL service-role consume/purge RPC, fail-closed 503, duplicate tests.
 - DONE: начальная SQL migration: UUID/FK/checks/indexes, listing revisions, moderation jobs, RLS, storage buckets.
 - BLOCKED: migration на реальном локальном/test Supabase. CLI 2.105.0 найден, но Docker daemon недоступен без системных прав.
 - NOT VERIFIED: email Auth и profile bootstrap на реальном test Supabase; Docker daemon недоступен.
-- TODO: durable Telegram replay/session/linking и реальные product data queries.
+- NOT VERIFIED: replay migration/RPC на PostgreSQL; Docker daemon недоступен.
+- TODO: Telegram account resolution/linking/session и реальные product data queries.
 - TODO: worker и fail-closed moderation provider.
 
 ## Этапы 2–7 — TODO

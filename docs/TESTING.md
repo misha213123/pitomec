@@ -24,7 +24,7 @@ uv run pytest
 - `npm audit --omit=dev` — PASS, 0 runtime vulnerabilities.
 - Полный npm audit — 4 moderate dev-only advisory в `vite-plugin-pwa`/Workbox build chain. `audit fix --force` требует несовместимый downgrade и не применялся.
 
-Backend tests покрывают health, валидную подпись Telegram, подмену payload и истёкший `auth_date`. Durable replay, linking и session ещё не существуют и не считаются покрытыми.
+Backend tests (7) покрывают health, fail-closed unconfigured route, валидную подпись Telegram, подмену payload, истёкший `auth_date`, устойчивый к порядку параметров fingerprint и duplicate replay. PostgreSQL RPC, linking и session интеграционно не проверены.
 
 Auth integration не запускалась без test Supabase. Обязательные сценарии после разблокировки: signup с/без email confirmation, trigger profile/role, login, reload session, local sign-out, reset link, update password, запрет чтения чужих приватных данных и отсутствие service role в browser bundle.
 

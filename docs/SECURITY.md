@@ -13,7 +13,7 @@
 
 ## Ключевые угрозы и меры
 
-- **Account takeover / forged Telegram:** HMAC официальным алгоритмом, короткий max age, durable one-time replay, подтверждённое linking, отзыв сессий.
+- **Account takeover / forged Telegram:** HMAC официальным алгоритмом, короткий max age, канонический SHA-256 fingerprint и durable one-time consume, подтверждённое linking, отзыв сессий. Raw initData не хранится.
 - **IDOR/role escalation:** UUID не является авторизацией; RLS + backend ownership/role checks; client не пишет roles/published.
 - **Модерационный обход:** immutable revisions, все фото/текст, quarantine private, fail closed, result bound to revision/hash.
 - **Злонамеренные изображения:** лимиты bytes/dimensions, real format decode, decompression-bomb guard, re-encode, EXIF/GPS removal, no original public access.

@@ -30,12 +30,12 @@ PWA не кеширует `/api/*` и `/admin/*`; приватный runtime cac
 
 1. Клиент отправляет оригинальный `initData` backend по HTTPS.
 2. Backend проверяет HMAC, `auth_date`, размер и payload.
-3. Durable replay store атомарно принимает `query_id`/fingerprint один раз.
+3. Durable replay store атомарно принимает канонический SHA-256 fingerprint один раз; raw `initData`/`query_id` в БД не сохраняются.
 4. Транзакция находит/создаёт связь Telegram → внутренний UUID.
 5. Backend выдаёт короткую собственную сессию для backend-only data access либо использует документированный Supabase-supported механизм. Произвольные «Supabase JWT» запрещены.
 6. Связывание с существующим Web-аккаунтом требует владения обеими сессиями и одноразового токена.
 
-Сейчас реализован только шаг 2; validate endpoint не выдаёт сессию. Web Auth UI реализован условно и не считается интеграционно проверенным до применения migrations в test Supabase.
+Сейчас реализованы шаг 2 и код шага 3: PostgreSQL RPC, fail-closed repository и канонический fingerprint. Migration ещё не применена к test DB. Validate endpoint сессию не выдаёт. Web Auth UI реализован условно и не считается интеграционно проверенным до применения migrations в test Supabase.
 
 ## Публикация и модерация
 
@@ -49,7 +49,7 @@ PWA не кеширует `/api/*` и `/admin/*`; приватный runtime cac
 
 - `GET /api/v1/health`
 - `GET /api/v1/ready`
-- `POST /api/v1/auth/telegram/validate` — только HMAC/age validation, без сессии
+- `POST /api/v1/auth/telegram/validate` — HMAC/age + одноразовое consume в PostgreSQL, без сессии; 503 при недоступной durable store
 
 Следующий контракт: `POST /api/v1/auth/telegram/session` после durable replay и DB integration.
 

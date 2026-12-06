@@ -5,6 +5,7 @@ description = "SHMOT. API and Telegram integration"
 requires-python = ">=3.12,<3.14"
 dependencies = [
   "fastapi>=0.121,<1",
+  "psycopg[binary]>=3.2,<4",
   "pydantic-settings>=2.10,<3",
   "uvicorn[standard]>=0.38,<1",
 ]

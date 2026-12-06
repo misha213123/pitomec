@@ -4,6 +4,7 @@
 
 - `20261206190000_initial_foundation.sql` — core schema/RLS/Storage.
 - `20261206223500_auth_profile_bootstrap.sql` — trigger/backfill минимального профиля и роли для `auth.users`.
+- `20261206224500_telegram_replay_protection.sql` — закрытое хранилище fingerprint и service-role RPC для consume/purge.
 
 ## Начальная модель
 
@@ -16,6 +17,8 @@
 `listings.status` описывает жизненный цикл, а публичный контент указывает на конкретный неизменяемый `published_revision_id`. Новая редакция не заменяет опубликованную до отдельного решения модерации.
 
 Profile bootstrap генерирует технический username `user_<24 hex>` и берёт только ограниченное до 80 символов `display_name` из metadata. Email и другие Auth-поля не копируются в `profiles`. Пользователь позже сможет выбрать публичный username через отдельный проверяемый flow.
+
+Telegram replay store хранит только SHA-256 канонизированного подписанного payload, Telegram numeric ID, auth/consume/expiry timestamps. Raw `initData`, имя и username не сохраняются. RLS включён без клиентских policies; RPC доступен только `service_role`. Просроченные записи удаляются ограниченными batch-вызовами `purge_expired_telegram_auth_replays`.
 
 Цена хранится целым числом `price_minor` (копейки), валюта ограничена `BYN`. Время — `timestamptz`/UTC.
 

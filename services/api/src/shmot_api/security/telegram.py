@@ -17,6 +17,7 @@ class ValidatedTelegramUser:
     query_id: str | None
     username: str | None
     first_name: str | None
+    replay_fingerprint: str
 
 
 def validate_telegram_init_data(
@@ -70,4 +71,7 @@ def validate_telegram_init_data(
         query_id=pairs.get("query_id"),
         username=user.get("username"),
         first_name=user.get("first_name"),
+        replay_fingerprint=hashlib.sha256(
+            f"{data_check_string}\n{received_hash.lower()}".encode()
+        ).hexdigest(),
     )
