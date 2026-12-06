@@ -1,0 +1,20 @@
+{
+  "name": "shmot",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @shmot/web",
+    "build": "npm run build --workspace @shmot/web",
+    "lint": "npm run lint --workspace @shmot/web",
+    "test": "npm run test --workspace @shmot/web",
+    "typecheck": "npm run typecheck --workspace @shmot/web"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}
+

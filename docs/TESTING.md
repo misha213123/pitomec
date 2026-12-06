@@ -1,0 +1,55 @@
+# Тестирование
+
+## Автоматические команды
+
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+
+Set-Location services/api
+uv run ruff check .
+uv run pytest
+```
+
+Последний запуск 2026-12-06:
+
+- Web lint — PASS.
+- Web typecheck — PASS.
+- Backend Ruff — PASS.
+- Backend pytest — PASS, 4 tests; есть upstream Starlette/httpx deprecation warning.
+- Web unit tests — PASS, 1 test.
+- Web production build — PASS; PWA generated 6 precache entries.
+- `npm audit --omit=dev` — PASS, 0 runtime vulnerabilities.
+- Полный npm audit — 4 moderate dev-only advisory в `vite-plugin-pwa`/Workbox build chain. `audit fix --force` требует несовместимый downgrade и не применялся.
+
+Backend tests покрывают health, валидную подпись Telegram, подмену payload и истёкший `auth_date`. Durable replay, linking и session ещё не существуют и не считаются покрытыми.
+
+## Следующая обязательная проверка БД
+
+Для `FND-004` поднять локальный/test Supabase и доказать:
+
+1. Migration применяется с нуля.
+2. Anonymous читает только published listing/revision.
+3. Seller не может менять чужой listing, назначить себе role или `published`.
+4. Владелец видит черновик, другой user — нет.
+5. Quarantine upload/read ограничены `auth.uid()` prefix.
+6. User не может загрузить объект в `published`.
+7. Service workflow атомарно назначает только approved revision.
+
+Попытка 2026-12-06: Supabase CLI `2.105.0` и Docker CLI `29.8.2` найдены; Docker Desktop daemon не стартовал из текущей среды, служба требует системных прав. Migration не применялась, статус `BLOCKED`.
+
+## Ручной Web checklist
+
+- 360×800, 390×844, 430×932: нет horizontal overflow, навигация доступна.
+- Desktop ≥1280: rail, центральная карточка и контекстные действия не перекрываются.
+- Swipe вверх/вниз, отмена жеста, wheel debounce, Arrow/Page keys.
+- Item open/back сохраняет понятный контекст; focus видим.
+- `prefers-reduced-motion: reduce`: без spring/drag и принудительного ожидания.
+- Offline/install/update PWA не кеширует `/api` и `/admin`.
+
+## Обязательный реальный Telegram checklist перед бетой
+
+Android и iOS отдельно: ready/expand, safe areas, BackButton, keyboard, выбор нескольких фото/камера, HEIC fallback, auth/replay, закрытие/возврат к draft, deep link item/shop, share fallback, haptics, медленная сеть. До такого прогона статус всегда `NOT VERIFIED`.
+
